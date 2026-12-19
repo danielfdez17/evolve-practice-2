@@ -1,0 +1,78 @@
+LOW-01 fresh independent re-verification — 2026-12-19 08:08 UTC
+Target: web.academyx.es:443 (DNS round-robin, 2 backing IPs)
+
+=== Sandbox clock ===
+$ date -u
+Sat Dec 19 08:08:12 UTC 2026
+
+=== DNS resolution (round-robin, 2 A records) ===
+$ getent hosts web.academyx.es
+91.99.71.6      web.academyx.es
+88.198.125.129  web.academyx.es
+
+=== Repeated `openssl s_client` against the hostname (5 consecutive runs) ===
+Shows DNS round-robin alternating between two DIFFERENT certificates:
+
+--- attempt 1 ---
+notBefore=Nov  5 23:04:32 2026 GMT
+notAfter=Feb  3 23:04:31 2027 GMT   <-- VALID
+sha256 Fingerprint=C6:19:96:5A:F0:EB:BE:07:01:93:A4:4F:E2:56:32:7B:13:FE:A2:84:A0:83:57:3A:77:B2:DE:FF:9D:76:61:EC
+--- attempt 2 ---
+notBefore=Sep  6 10:55:06 2026 GMT
+notAfter=Dec  5 10:55:05 2026 GMT  <-- EXPIRED (matches original finding evidence)
+sha256 Fingerprint=E8:9E:69:9D:47:D7:67:E3:F4:22:3A:48:1C:5E:A4:CB:38:86:DF:05:E1:93:77:46:62:57:08:DB:B4:F5:97:64
+--- attempt 3 ---
+notBefore=Nov  5 23:04:32 2026 GMT
+notAfter=Feb  3 23:04:31 2027 GMT   <-- VALID
+--- attempt 4 ---
+notBefore=Sep  6 10:55:06 2026 GMT
+notAfter=Dec  5 10:55:05 2026 GMT  <-- EXPIRED
+--- attempt 5 ---
+notBefore=Nov  5 23:04:32 2026 GMT
+notAfter=Feb  3 23:04:31 2027 GMT   <-- VALID
+
+=== Isolated per-backend-IP probe (bypasses round-robin ambiguity) ===
+$ for ip in 91.99.71.6 88.198.125.129; do openssl s_client -connect $ip:443 -servername web.academyx.es ... ; done
+
+IP 91.99.71.6:
+  notBefore=Sep  6 10:55:06 2026 GMT
+  notAfter=Dec  5 10:55:05 2026 GMT
+  sha256 Fingerprint=E8:9E:69:9D:47:D7:67:E3:F4:22:3A:48:1C:5E:A4:CB:38:86:DF:05:E1:93:77:46:62:57:08:DB:B4:F5:97:64
+  --> EXPIRED (current date 2026-12-19 is 14 days past notAfter)
+
+IP 88.198.125.129:
+  notBefore=Nov  5 23:04:32 2026 GMT
+  notAfter=Feb  3 23:04:31 2027 GMT
+  sha256 Fingerprint=C6:19:96:5A:F0:EB:BE:07:01:93:A4:4F:E2:56:32:7B:13:FE:A2:84:A0:83:57:3A:77:B2:DE:FF:9D:76:61:EC
+  --> VALID (not expired)
+
+=== Positive reproduction: default-validating Python client, per-IP ===
+$ python3 -c "ssl.create_default_context().wrap_socket(... server_hostname='web.academyx.es')"
+
+Against 91.99.71.6:
+  VERIFY FAILED on expired-cert IP 91.99.71.6 : [SSL: CERTIFICATE_VERIFY_FAILED]
+  certificate verify failed: certificate has expired (_ssl.c:1127)
+
+Against 88.198.125.129:
+  HANDSHAKE OK on valid-cert IP 88.198.125.129
+
+=== Negative control: service availability independent of cert validation ===
+$ python3 -c "from curl_cffi import requests as r; r.get('https://web.academyx.es/tienda', verify=False, impersonate='chrome')"
+STATUS 200 LEN 38965
+(confirms the failure above is specifically a certificate-validity failure,
+not a connectivity/protocol/service-down issue — host is up and serving
+content on both backing IPs)
+
+=== CONCLUSION ===
+Original finding's single-sample evidence (exploit/tls_cert.txt, notAfter=Dec 5
+2026) is confirmed as REAL and still reproducible today, but only on ONE of
+the two DNS round-robin backend IPs (91.99.71.6). The second backend IP
+(88.198.125.129) now serves a freshly issued, currently-valid certificate
+(notAfter=Feb 3 2027). Because web.academyx.es resolves via round-robin DNS
+to both IPs, roughly half of client connections to the hostname hit the
+expired-cert backend and fail hard validation; the other half succeed
+silently. This is consistent with partial/in-progress certificate rotation
+across a 2-node pool rather than a uniformly expired deployment, but the
+vulnerability condition (expired cert reachable and in live rotation under
+the production hostname) remains true and reproducible at the time of this
+verification.

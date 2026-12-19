@@ -1,0 +1,20 @@
+=== IP: 88.198.125.129 ===
+STATUS 200
+strict-transport-security       : <MISSING>
+content-security-policy         : <MISSING>
+x-frame-options                 : SAMEORIGIN
+x-content-type-options          : nosniff
+referrer-policy                 : <MISSING>
+permissions-policy              : <MISSING>
+server                          : nginx
+x-powered-by                    : <MISSING>
+=== IP: 91.99.71.6 ===
+STATUS 200
+strict-transport-security       : <MISSING>
+content-security-policy         : <MISSING>
+x-frame-options                 : SAMEORIGIN
+x-content-type-options          : nosniff
+referrer-policy                 : <MISSING>
+permissions-policy              : <MISSING>
+server                          : nginx
+x-powered-by                    : <MISSING>

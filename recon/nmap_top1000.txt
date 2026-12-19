@@ -1,0 +1,14 @@
+# Nmap 7.991 scan initiated Sat Dec 19 07:50:44 2026 as: /usr/lib/nmap/nmap -sV --top-ports 1000 -oN nmap_top1000.txt web.academyx.es
+Nmap scan report for web.academyx.es (91.99.71.6)
+Host is up (0.018s latency).
+Other addresses for web.academyx.es (not scanned): 88.198.125.129
+rDNS record for 91.99.71.6: static.6.71.99.91.clients.your-server.de
+Not shown: 997 filtered tcp ports (no-response)
+PORT    STATE SERVICE        VERSION
+22/tcp  open  ssh            OpenSSH 10.2p1 Ubuntu 2ubuntu3.8 (Ubuntu Linux; protocol 2.0)
+80/tcp  open  http-proxy     HAProxy http proxy 1.3.1 - 1.9.0
+443/tcp open  ssl/http-proxy HAProxy http proxy 1.3.1 - 1.9.0 (bad gateway)
+Service Info: OS: Linux; Device: load balancer; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Sat Dec 19 07:51:13 2026 -- 1 IP address (1 host up) scanned in 29.01 seconds

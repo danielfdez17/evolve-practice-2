@@ -1,0 +1,148 @@
+================================================================================
+RECONNAISSANCE SUMMARY - web.academyx.es
+================================================================================
+
+LIVE HOSTS:
+  - web.academyx.es (88.198.125.129, 91.99.71.6)
+  - Infrastructure: HAProxy load balancer
+  - OS: Ubuntu Linux
+  - SSH: OpenSSH 10.2p1
+
+OPEN PORTS:
+  - 22/TCP (SSH)
+  - 80/TCP (HTTP via HAProxy)
+  - 443/TCP (HTTPS via HAProxy)
+
+TECHNOLOGY STACK:
+  - Framework: Laravel (PHP)
+  - Admin Panel: Filament
+  - Frontend: Vue.js/Vite, Tailwind CSS
+  - Components: Livewire, Alpine.js
+  - Web Server: nginx (behind HAProxy)
+
+KEY ENDPOINTS:
+  PUBLIC:
+    - / (Homepage)
+    - /tienda (Product catalog)
+    - /tienda/{id} (Product pages - IDs: 397, 399, 402, 404, 407)
+    - /tienda/category/{id} (Categories - IDs: 3, 5, 6, 7, 11, 12, 13)
+    - /tienda?search={query} (Search)
+    - /login (User login)
+    - /register (User registration)
+    - /tienda/upload (File upload - 405 Method Not Allowed)
+
+  PROTECTED (Redirect to /login):
+    - /profile (User profile)
+    - /cart (Shopping cart)
+    - /api/user (User API)
+
+  ADMIN:
+    - /admin/login (Admin login - Filament)
+    - /admin (Admin dashboard - requires auth)
+    - /admin/users (User management - requires auth)
+    - /admin/orders (Order management - requires auth)
+
+  FORBIDDEN (403):
+    - /.env (Environment file)
+    - /.git (Git directory)
+    - /.gitignore
+    - /.dockerignore
+
+CRITICAL VULNERABILITIES (Candidates):
+  1. Admin Panel Authentication (/admin/login)
+     - Brute force risk (no rate limiting)
+     - SQL injection risk
+     - Default credentials risk
+     - Filament-specific vulnerabilities
+
+  2. Environment File Exposure (/.env)
+     - Currently 403 but may be bypassable
+     - Contains database credentials, API keys, encryption keys
+
+  3. Git Repository Exposure (/.git)
+     - Currently 403 but may be bypassable
+     - Contains full source code and history
+
+HIGH VULNERABILITIES (Candidates):
+  4. IDOR in Product Listing (/tienda/{id})
+     - Sequential product IDs allow enumeration
+     - No authentication required
+
+  5. User Authentication (/login)
+     - Brute force risk
+     - SQL injection risk
+     - XSS risk in error messages
+
+  6. User Registration (/register)
+     - SQL injection risk
+     - Email enumeration risk
+     - Weak verification risk
+
+  7. Product Search (/tienda?search=)
+     - SQL injection risk
+     - XSS risk
+     - Command injection risk
+
+  8. Shopping Cart (/cart)
+     - IDOR risk (access other users' carts)
+     - Price manipulation risk
+
+MEDIUM VULNERABILITIES (Candidates):
+  9. File Upload (/tienda/upload)
+     - Currently 405 but may be bypassable
+     - RCE risk if exploitable
+
+SECURITY OBSERVATIONS:
+  Positive:
+    - CSRF tokens implemented
+    - Sensitive directories return 403
+    - Protected endpoints redirect to login
+    - HTTPS enforced
+
+  Negative:
+    - SSL certificate expired
+    - Sequential IDs (IDOR risk)
+    - No rate limiting on login
+    - Admin panel publicly accessible
+    - File upload endpoint exists
+    - Search parameter may not be sanitized
+
+COVERAGE:
+  Tested:
+    ✓ DNS enumeration (50+ patterns)
+    ✓ Port scanning (top 1000 ports)
+    ✓ Endpoint enumeration (100+ endpoints)
+    ✓ Technology stack identification
+    ✓ Form discovery
+    ✓ Authentication endpoint identification
+    ✓ Admin panel discovery
+
+  NOT Tested:
+    ✗ Exploitation of vulnerabilities
+    ✗ Brute force attacks
+    ✗ SQL injection payloads
+    ✗ XSS payload execution
+    ✗ File upload exploitation
+    ✗ IDOR exploitation
+    ✗ Authentication bypass
+    ✗ Session manipulation
+
+NEXT STEPS:
+  1. Test admin panel for brute force, SQL injection, default credentials
+  2. Test IDOR vulnerabilities in product listing
+  3. Test authentication endpoints for SQL injection and XSS
+  4. Test search functionality for injection vulnerabilities
+  5. Attempt to bypass 403 restrictions on .env and .git
+  6. Test file upload endpoint with different methods
+  7. Analyze frontend JavaScript for hidden endpoints
+
+ARTIFACTS:
+  - /workspace/recon/SUMMARY.md (comprehensive report)
+  - /workspace/recon/nmap_top1000.txt (port scan results)
+  - /workspace/recon/homepage.html (homepage content)
+  - /workspace/recon/admin_login.html (admin login page)
+  - /workspace/recon/product_page.html (sample product page)
+  - /workspace/recon/reconnaissance_findings.json (JSON findings)
+  - /workspace/recon/endpoint_scan.json (endpoint test results)
+
+================================================================================

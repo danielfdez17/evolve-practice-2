@@ -1,0 +1,44 @@
+[
+  {
+    "endpoint": "/admin/login",
+    "status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "content_length": 41556
+  },
+  {
+    "endpoint": "/register",
+    "status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "content_length": 4603
+  },
+  {
+    "endpoint": "/profile",
+    "status": 302,
+    "content_type": "text/html; charset=utf-8",
+    "content_length": 362
+  },
+  {
+    "endpoint": "/tienda",
+    "status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "content_length": 38965
+  },
+  {
+    "endpoint": "/cart",
+    "status": 302,
+    "content_type": "text/html; charset=utf-8",
+    "content_length": 362
+  },
+  {
+    "endpoint": "/.git",
+    "status": 403,
+    "content_type": "text/html; charset=utf-8",
+    "content_length": 548
+  },
+  {
+    "endpoint": "/.gitignore",
+    "status": 403,
+    "content_type": "text/html; charset=utf-8",
+    "content_length": 548
+  }
+]

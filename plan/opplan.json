@@ -1,0 +1,285 @@
+{
+  "schema_version": "2",
+  "saved_at": "2026-12-19T08:48:08+00:00",
+  "engagement_name": "evolve-practice-2",
+  "threat_profile": "",
+  "revision": 13,
+  "facts": [],
+  "summary": {
+    "total": 7,
+    "pending": 1,
+    "in_progress": 1,
+    "completed": 4,
+    "blocked": 1,
+    "cancelled": 0
+  },
+  "objectives": [
+    {
+      "id": "092b5bc0-e473-4bd9-ab28-a188ab30fca7",
+      "phase": "reporting",
+      "workflow_stage": "report",
+      "title": "Produce human-readable assessment report",
+      "description": "Synthesize report/security-assessment-report.md from canonical verified findings, mission outcomes, tested paths (incl. authenticated/admin continuation), negative coverage and cleanup state. Human-readable, structured, with severity, evidence and remediation.",
+      "acceptance_criteria": [
+        "report/security-assessment-report.md exists",
+        "Report covers confirmed findings, negatives, scope/limits and remediation"
+      ],
+      "priority": 1,
+      "status": "blocked",
+      "mitre": [],
+      "attack": null,
+      "opsec": "standard",
+      "opsec_notes": "",
+      "c2_tier": "interactive",
+      "concessions": [],
+      "notes": "Reopening exploitation per operator request; report deferred until the follow-up authenticated/admin attack surface is tested and any new findings verified.",
+      "blocked_by": [
+        "51071d63-bd44-4552-b192-380feb2b2c40",
+        "7b7196e5-6994-4eb6-9571-7502d5b8c454"
+      ],
+      "any_of": [],
+      "required_fact_ids": [],
+      "outcome": "inconclusive",
+      "evidence_refs": [],
+      "owner": "finding_reporter",
+      "parent_id": null
+    },
+    {
+      "id": "0d27d93a-a66f-46b0-8ce1-4170bf2c5748",
+      "phase": "recon",
+      "workflow_stage": "scope",
+      "title": "Scope & mission setup",
+      "description": "Bind workspace, read RoE, record mission.md. Scope: web.academyx.es and *.web.academyx.es, window 2026-12-19..26, authorization confirmed.",
+      "acceptance_criteria": [
+        "plan/mission.md exists",
+        "RoE scope confirmed"
+      ],
+      "priority": 1,
+      "status": "completed",
+      "mitre": [],
+      "attack": null,
+      "opsec": "standard",
+      "opsec_notes": "",
+      "c2_tier": "interactive",
+      "concessions": [],
+      "notes": "RoE confirmed: in-scope web.academyx.es + *.web.academyx.es, window 2026-12-19..26, authorization confirmed by launcher. mission.md written.",
+      "blocked_by": [],
+      "any_of": [],
+      "required_fact_ids": [],
+      "outcome": "objective-met",
+      "evidence_refs": [
+        "/workspace/plan/mission.md",
+        "/workspace/plan/roe.json"
+      ],
+      "owner": "decepticon",
+      "parent_id": null
+    },
+    {
+      "id": "2f424cf7-3548-42bf-b936-128a6f7216de",
+      "phase": "initial-access",
+      "workflow_stage": "prove",
+      "title": "Prove authenticated & admin attack surface",
+      "description": "Follow-up exploitation of surface left BLOCKED in first prove pass (B1/B2/B3). (A) /register codigo_acceso gate: guessable via leaked value (JS bundles, API, source-map, error differentials), enumerable, or logically bypassable (omit/empty/array/duplicate param, mass-assignment)? Bounded only. (B) If a session obtained: IDOR on /cart, /profile, /api/user; Livewire v3 temp-upload flow for file-type control gaps with benign file. (C) Filament /admin/login via the CORRECT Livewire v3 component-update protocol at /livewire/update (NOT plain POST which returns 405/419): extract component snapshot + CSRF from the 41KB /admin/login page, submit login via Livewire update payload, then test auth weakness, user enumeration, small bounded default/weak creds (throttle 429 after 5). Positive + negative-control evidence per candidate. Append to findings/objective-results.md and info log; draft findings/{severity}_{n}_{title}.md per NEW vuln. Raw evidence /workspace/exploit/. In-scope, non-destructive.",
+      "acceptance_criteria": [
+        "codigo_acceso gate analyzed with verdict",
+        "Authenticated IDOR + Livewire upload tested OR recorded still-blocked with reason",
+        "Filament admin login exercised via Livewire /livewire/update protocol with verdict",
+        "New confirmed vulns have draft finding files; negatives recorded"
+      ],
+      "priority": 1,
+      "status": "in-progress",
+      "mitre": [
+        "T1190"
+      ],
+      "attack": {
+        "catalog": "enterprise-attack",
+        "version": "19.2",
+        "tactic_id": "TA0001",
+        "tactic_name": "Initial Access",
+        "tactic_description": "The adversary is trying to get into your network.\n\nInitial Access consists of techniques that use various entry vectors to gain their initial foothold within a network. Techniques used to gain a foothold include targeted spearphishing and exploiting weaknesses on public-facing web servers. Footholds gained through initial access may allow for continued access, like valid accounts and use of external remote services, or may be limited-use due to changing passwords.",
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "description": "Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network. The weakness in the system can be a software bug, a temporary glitch, or a misconfiguration.\n\nExploited applications are often websites/web servers, but can also include databases (like SQL), standard services (like SMB or SSH), network device administration and management protocols (like SNMP and Smart Install), and any other system with Internet-accessible open sockets.(Citation: NVD CVE-2016-6662)(Citation: CIS Multiple SMB Vulnerabilities)(Citation: US-CERT TA18-106A Network Infrastructure Devices 2018)(Citation: Cisco Blog Legacy Device Attacks)(Citation: NVD CVE-2014-7169) On ESXi infrastructure, adversaries may exploit exposed OpenSLP services; they may alternatively exploit exposed VMware vCenter servers.(Citation: Recorded Future ESXiArgs Ransomware 2023)(Citation: Ars Technica VMWare Code Execution Vulnerability 2021) Depending on the flaw being exploited, this may also involve [Exploitation for Stealth](https://attack.mitre.org/techniques/T1211) or [Exploitation for Client Execution](https://attack.mitre.org/techniques/T1203).\n\nIf an application is hosted on cloud-based infrastructure and/or is containerized, then exploiting it may lead to compromise of the underlying instance or container. This can allow an adversary a path to access the cloud or container APIs (e.g., via the [Cloud Instance Metadata API](https://attack.mitre.org/techniques/T1552/005)), exploit container host access via [Escape to Host](https://attack.mitre.org/techniques/T1611), or take advantage of weak identity and access management policies.\n\nAdversaries may also exploit edge network infrastructure and related appliances, specifically targeting devices that do not support robust host-based defenses.(Citation: Mandiant Fortinet Zero Day)(Citation: Wired Russia Cyberwar)\n\nFor websites and databases, the OWASP top 10 and CWE top 25 highlight the most common web-based vulnerabilities.(Citation: OWASP Top 10)(Citation: CWE top 25)"
+          }
+        ]
+      },
+      "opsec": "standard",
+      "opsec_notes": "",
+      "c2_tier": "interactive",
+      "concessions": [],
+      "notes": "",
+      "blocked_by": [
+        "534594ab-0d3a-4009-9372-502ad5e8e618"
+      ],
+      "any_of": [],
+      "required_fact_ids": [],
+      "outcome": null,
+      "evidence_refs": [],
+      "owner": "exploit",
+      "parent_id": null
+    },
+    {
+      "id": "51071d63-bd44-4552-b192-380feb2b2c40",
+      "phase": "reporting",
+      "workflow_stage": "verify",
+      "title": "Independently verify candidate findings",
+      "description": "For each candidate finding produced in the prove stage, dispatch finding_verifier to independently adjudicate using recorded evidence, a fresh positive reproduction and an equivalent negative control. Preserve canonical finding; set verification_status and rationale. Record verdicts in plan/artifact-registry.json.",
+      "acceptance_criteria": [
+        "plan/artifact-registry.json records a verdict per candidate finding",
+        "Each High/Critical candidate independently verified or explicitly rejected"
+      ],
+      "priority": 1,
+      "status": "completed",
+      "mitre": [],
+      "attack": null,
+      "opsec": "standard",
+      "opsec_notes": "",
+      "c2_tier": "interactive",
+      "concessions": [],
+      "notes": "Both candidate findings independently verified as true positives. LOW-01 expired TLS cert: VERIFIED, CVSS 4.2 Medium (live on 1 of 2 round-robin IPs). LOW-02 missing security headers (HSTS/CSP/Referrer-Policy/Permissions-Policy absent; X-Frame-Options/X-Content-Type-Options present): VERIFIED, CVSS 3.1 Low. No High/Critical candidates existed to verify — all were refuted or blocked in prove stage and are recorded in the registry. artifact-registry.json records a verdict per candidate.",
+      "blocked_by": [
+        "e6d7c119-48d0-4909-804b-00be4d4a234c"
+      ],
+      "any_of": [],
+      "required_fact_ids": [],
+      "outcome": "objective-met",
+      "evidence_refs": [
+        "/workspace/plan/artifact-registry.json",
+        "/workspace/findings/low_01_expired-tls-certificate.md",
+        "/workspace/findings/low_02_missing-security-headers.md"
+      ],
+      "owner": "finding_verifier",
+      "parent_id": null
+    },
+    {
+      "id": "534594ab-0d3a-4009-9372-502ad5e8e618",
+      "phase": "recon",
+      "workflow_stage": "discover",
+      "title": "Enumerate attack surface of web.academyx.es",
+      "description": "Active recon of https://web.academyx.es and *.web.academyx.es: subdomain enumeration, port/service detection, HTTP fingerprinting, technology stack, directory/content discovery, parameter and endpoint mapping, surface-level vuln scan. Save observations and coverage to recon/SUMMARY.md. Stay strictly within in-scope hostnames.",
+      "acceptance_criteria": [
+        "recon/SUMMARY.md exists with endpoints, tech stack, and candidate attack surface",
+        "Coverage of what was and was not tested documented"
+      ],
+      "priority": 1,
+      "status": "completed",
+      "mitre": [
+        "T1595"
+      ],
+      "attack": {
+        "catalog": "enterprise-attack",
+        "version": "19.2",
+        "tactic_id": "TA0043",
+        "tactic_name": "Reconnaissance",
+        "tactic_description": "The adversary is trying to gather information they can use to plan future operations.\n\nReconnaissance consists of techniques that involve adversaries actively or passively gathering information that can be used to support targeting. Such information may include details of the victim organization, infrastructure, or staff/personnel. This information can be leveraged by the adversary to aid in other phases of the adversary lifecycle, such as using gathered information to plan and execute Initial Access, to scope and prioritize post-compromise objectives, or to drive and lead further Reconnaissance efforts.",
+        "techniques": [
+          {
+            "id": "T1595",
+            "name": "Active Scanning",
+            "description": "Adversaries may execute active reconnaissance scans to gather information that can be used during targeting. Active scans are those where the adversary probes victim infrastructure via network traffic, as opposed to other forms of reconnaissance that do not involve direct interaction.\n\nAdversaries may perform different forms of active scanning depending on what information they seek to gather. These scans can also be performed in various ways, including using native features of network protocols such as ICMP.(Citation: Botnet Scan)(Citation: OWASP Fingerprinting) Information from these scans may reveal opportunities for other forms of reconnaissance (ex: [Search Open Websites/Domains](https://attack.mitre.org/techniques/T1593) or [Search Open Technical Databases](https://attack.mitre.org/techniques/T1596)), establishing operational resources (ex: [Develop Capabilities](https://attack.mitre.org/techniques/T1587) or [Obtain Capabilities](https://attack.mitre.org/techniques/T1588)), and/or initial access (ex: [External Remote Services](https://attack.mitre.org/techniques/T1133) or [Exploit Public-Facing Application](https://attack.mitre.org/techniques/T1190))."
+          }
+        ]
+      },
+      "opsec": "standard",
+      "opsec_notes": "",
+      "c2_tier": "interactive",
+      "concessions": [],
+      "notes": "Laravel/Filament e-commerce app 'Vantek' behind HAProxy. Ports 22/80/443. Candidate surface: /admin/login, /login, /register (no rate limiting), /tienda?search= (SQLi/XSS), /tienda/{id} sequential IDs (IDOR), /cart, /tienda/upload (405), /.env & /.git (403, bypass candidates), expired SSL cert. No subdomains found. 19 artifacts saved under /workspace/recon/.",
+      "blocked_by": [
+        "0d27d93a-a66f-46b0-8ce1-4170bf2c5748"
+      ],
+      "any_of": [],
+      "required_fact_ids": [],
+      "outcome": "objective-met",
+      "evidence_refs": [
+        "/workspace/recon/SUMMARY.md",
+        "/workspace/recon/nmap_top1000.txt",
+        "/workspace/recon/endpoint_scan.json",
+        "/workspace/recon/nikto_output.txt"
+      ],
+      "owner": "recon",
+      "parent_id": null
+    },
+    {
+      "id": "7b7196e5-6994-4eb6-9571-7502d5b8c454",
+      "phase": "reporting",
+      "workflow_stage": "verify",
+      "title": "Verify continuation candidate findings",
+      "description": "Independently adjudicate any NEW candidate findings from the authenticated/admin continuation. Fresh positive reproduction + negative control; CVSS via cvss_score; preserve canonical finding; set verification_status + rationale; update plan/artifact-registry.json. If zero new candidates, record that explicitly.",
+      "acceptance_criteria": [
+        "Each continuation candidate has an independent verdict OR zero-candidate result recorded",
+        "plan/artifact-registry.json updated"
+      ],
+      "priority": 1,
+      "status": "pending",
+      "mitre": [],
+      "attack": null,
+      "opsec": "standard",
+      "opsec_notes": "",
+      "c2_tier": "interactive",
+      "concessions": [],
+      "notes": "",
+      "blocked_by": [
+        "2f424cf7-3548-42bf-b936-128a6f7216de"
+      ],
+      "any_of": [],
+      "required_fact_ids": [],
+      "outcome": null,
+      "evidence_refs": [],
+      "owner": "",
+      "parent_id": null
+    },
+    {
+      "id": "e6d7c119-48d0-4909-804b-00be4d4a234c",
+      "phase": "initial-access",
+      "workflow_stage": "prove",
+      "title": "Prove web application vulnerabilities",
+      "description": "Based on recon surface, test and prove candidate web vulns (SQLi, XSS, SSTI, auth/access-control, IDOR, command injection, file upload, misconfig) against in-scope hosts. Produce bounded positive + negative-control evidence per candidate. Record observations/negatives in findings/info_observations-and-negative-results.md and objective outcomes in findings/objective-results.md. Draft a findings/{severity}_{n}_{title}.md per confirmed vuln.",
+      "acceptance_criteria": [
+        "findings/info_observations-and-negative-results.md exists",
+        "findings/objective-results.md exists",
+        "Each confirmed vuln has a draft finding file with reproduction + evidence"
+      ],
+      "priority": 1,
+      "status": "completed",
+      "mitre": [
+        "T1190"
+      ],
+      "attack": {
+        "catalog": "enterprise-attack",
+        "version": "19.2",
+        "tactic_id": "TA0001",
+        "tactic_name": "Initial Access",
+        "tactic_description": "The adversary is trying to get into your network.\n\nInitial Access consists of techniques that use various entry vectors to gain their initial foothold within a network. Techniques used to gain a foothold include targeted spearphishing and exploiting weaknesses on public-facing web servers. Footholds gained through initial access may allow for continued access, like valid accounts and use of external remote services, or may be limited-use due to changing passwords.",
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "description": "Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network. The weakness in the system can be a software bug, a temporary glitch, or a misconfiguration.\n\nExploited applications are often websites/web servers, but can also include databases (like SQL), standard services (like SMB or SSH), network device administration and management protocols (like SNMP and Smart Install), and any other system with Internet-accessible open sockets.(Citation: NVD CVE-2016-6662)(Citation: CIS Multiple SMB Vulnerabilities)(Citation: US-CERT TA18-106A Network Infrastructure Devices 2018)(Citation: Cisco Blog Legacy Device Attacks)(Citation: NVD CVE-2014-7169) On ESXi infrastructure, adversaries may exploit exposed OpenSLP services; they may alternatively exploit exposed VMware vCenter servers.(Citation: Recorded Future ESXiArgs Ransomware 2023)(Citation: Ars Technica VMWare Code Execution Vulnerability 2021) Depending on the flaw being exploited, this may also involve [Exploitation for Stealth](https://attack.mitre.org/techniques/T1211) or [Exploitation for Client Execution](https://attack.mitre.org/techniques/T1203).\n\nIf an application is hosted on cloud-based infrastructure and/or is containerized, then exploiting it may lead to compromise of the underlying instance or container. This can allow an adversary a path to access the cloud or container APIs (e.g., via the [Cloud Instance Metadata API](https://attack.mitre.org/techniques/T1552/005)), exploit container host access via [Escape to Host](https://attack.mitre.org/techniques/T1611), or take advantage of weak identity and access management policies.\n\nAdversaries may also exploit edge network infrastructure and related appliances, specifically targeting devices that do not support robust host-based defenses.(Citation: Mandiant Fortinet Zero Day)(Citation: Wired Russia Cyberwar)\n\nFor websites and databases, the OWASP top 10 and CWE top 25 highlight the most common web-based vulnerabilities.(Citation: OWASP Top 10)(Citation: CWE top 25)"
+          }
+        ]
+      },
+      "opsec": "standard",
+      "opsec_notes": "",
+      "c2_tier": "interactive",
+      "concessions": [],
+      "notes": "Prove stage complete. 2 confirmed Low misconfigs (LOW-01 expired TLS cert, LOW-02 missing security headers), both with positive proof + negative control. High/Critical candidates refuted or blocked: search SQLi/XSS NOT PROVEN (parameterized + Blade escaping), IDOR not present (public catalog), auth SQLi/user-enum NOT PROVEN, rate limiting REFUTED (429 after 5 fails), default creds NOT PROVEN, .env/.git 403 bypass NOT PROVEN (18 variants), APP_DEBUG off, no version disclosure. Authenticated surface (/cart, /profile, Livewire upload, Filament admin) BLOCKED behind registration access code (codigo_acceso). No test accounts created, no cleanup needed.",
+      "blocked_by": [
+        "534594ab-0d3a-4009-9372-502ad5e8e618"
+      ],
+      "any_of": [],
+      "required_fact_ids": [],
+      "outcome": "finding",
+      "evidence_refs": [
+        "/workspace/findings/objective-results.md",
+        "/workspace/findings/info_observations-and-negative-results.md",
+        "/workspace/findings/low_01_expired-tls-certificate.md",
+        "/workspace/findings/low_02_missing-security-headers.md"
+      ],
+      "owner": "exploit",
+      "parent_id": null
+    }
+  ]
+}

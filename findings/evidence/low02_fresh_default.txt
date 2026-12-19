@@ -1,0 +1,20 @@
+STATUS 200
+strict-transport-security       : <MISSING>
+content-security-policy         : <MISSING>
+x-frame-options                 : SAMEORIGIN
+x-content-type-options          : nosniff
+referrer-policy                 : <MISSING>
+permissions-policy              : <MISSING>
+server                          : nginx
+x-powered-by                    : <MISSING>
+--- full header dump ---
+server : nginx
+content-type : text/html; charset=UTF-8
+vary : Accept-Encoding
+cache-control : no-cache, private
+date : Sat, 19 Dec 2026 08:10:29 GMT
+set-cookie : XSRF-TOKEN=eyJpdiI6IkR1SWF3RUJsbS9kM0lMbGtKa3RuVkE9PSIsInZhbHVlIjoib2ROck8yOFgzTklUL2VwTUZRTXk0SWthV0V2SDRLQVIwTnpUNG9oMmMxOCtoenpJQWd0a3RNZTJoaUpmeDR3ZUpPdXNrajBBOVNwVHZnbzgwUWVidkFuWnhTT0pSYU5JSXByZzl3RnFzSkxORFMzTXNjYmc1M0Y3U0dJdGFxSW8iLCJtYWMiOiJjYjdiZWNmNzgxOTI0OTE4MjhiMjA0YmE5MDRlMzdmY2MyYmI3ZjA0YTQzNjZlM2ViMDNjYzhhZTMzOTMzMGQwIiwidGFnIjoiIn0%3D; expires=Sat, 19 Dec 2026 10:10:29 GMT; Max-Age=7200; path=/; secure; samesite=lax, vantek_session=eyJpdiI6InFmVE0zakM4QkFxWTltWVJBdzMyYnc9PSIsInZhbHVlIjoibVErZlNPM0ZGOXVaNzR4Z3oyRW1abXUyUEpNYzVXYVNtamdneFFaQ2NWdDZUQ2lkcVp2MHRkWmlXdkUvZDFub1dXdi9EVjlPR3p2aHROcHpEakNDbUMzdUliSmJqZkNIVC9lOTA3TlhsbUdwOVM5Z05ydURKeW5Gem1LbHFvSXUiLCJtYWMiOiI3YTgyZWIwYWQ0NTk0Y2QyYzFmZDRlNTYzYmFmNTY1NjA1ZDM1NTY3N2Q5OWRhOTE4ZmU5N2EzYzVjNDQ2YzVjIiwidGFnIjoiIn0%3D; expires=Sat, 19 Dec 2026 10:10:29 GMT; Max-Age=7200; path=/; secure; httponly; samesite=lax, SRVNAME=; Expires=Thu, 01-Jan-1970 00:00:01 GMT; path=/
+x-frame-options : SAMEORIGIN
+x-xss-protection : 1; mode=block
+x-content-type-options : nosniff
+content-encoding : gzip

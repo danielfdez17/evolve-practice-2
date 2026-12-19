@@ -1,0 +1,50 @@
+<html lang="es" class="h-full">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="6FWZM5N6gbAOVtA6FvyaxBKAmei3yZAHR1YxRwNS">
+    <title>Vantek · Tecnología para profesionales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="/build/assets/app-G-flQp29.css" /><link rel="modulepreload" href="/build/assets/app-Bo-u61x1.js" /><link rel="stylesheet" href="/build/assets/app-G-flQp29.css" data-navigate-track="reload" /><script type="module" src="/build/assets/app-Bo-u61x1.js" data-navigate-track="reload"></script></head>
+<body class="h-full bg-ink-900 font-sans text-paper antialiased">
+<div class="flex min-h-full flex-col">
+    <div class="border-b border-ink-700 bg-ink-800">
+        <div class="mx-auto flex max-w-shell items-center justify-between gap-4 px-4 py-2 text-xs text-muted sm:px-6 lg:px-8">
+            <p class="hidden sm:block">Atención al cliente · 900 123 456</p>
+    <header class="sticky top-0 z-40 border-b border-ink-700 bg-ink-900/95 backdrop-blur">
+        <div class="mx-auto max-w-shell px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center gap-6">
+                <a href="https://web.academyx.es/tienda" class="flex shrink-0 items-center gap-2">
+                    <span class="grid h-8 w-8 place-items-center rounded bg-accent font-display text-lg font-bold text-ink-900">V</span>
+                    <span class="font-display text-xl font-bold tracking-tightest">Vantek</span>
+                <form action="https://web.academyx.es/tienda" method="GET" class="hidden flex-1 md:block">
+                    <label for="search" class="sr-only">Buscar productos</label>
+                    <div class="relative">
+                        <input id="search"
+                               name="search"
+                               class="w-full rounded-md border border-ink-600 bg-ink-800 py-2 pl-10 pr-3 text-sm text-paper placeholder-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+                        <svg class="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <nav class="ml-auto flex items-center gap-1 text-sm">
+                                            <a href="https://web.academyx.es/login" class="rounded-md px-3 py-2 text-muted-light transition hover:bg-ink-800 hover:text-paper">Iniciar sesión</a>
+                        <a href="https://web.academyx.es/register" class="rounded-md bg-accent px-4 py-2 font-semibold text-ink-900 transition hover:bg-accent-hover">Crear cuenta</a>
+                            <nav class="-mx-1 flex gap-1 overflow-x-auto pb-2 text-sm">
+                    <a href="https://web.academyx.es/tienda"
+                       class="shrink-0 rounded px-3 py-1.5 transition bg-ink-700 text-paper">
+                                            <a href="https://web.academyx.es/tienda/category/3"
+                           class="shrink-0 rounded px-3 py-1.5 text-muted transition hover:text-paper">
+                                            <a href="https://web.academyx.es/tienda/category/5"
+                           class="shrink-0 rounded px-3 py-1.5 text-muted transition hover:text-paper">
+                                            <a href="https://web.academyx.es/tienda/category/6"
+                           class="shrink-0 rounded px-3 py-1.5 text-muted transition hover:text-paper">
+                                            <a href="https://web.academyx.es/tienda/category/7"
+                           class="shrink-0 rounded px-3 py-1.5 text-muted transition hover:text-paper">
+                                            <a href="https://web.academyx.es/tienda/category/11"
+                           class="shrink-0 rounded px-3 py-1.5 text-muted transition hover:text-paper">
+                                            <a href="https://web.academyx.es/tienda/category/12"
+                           class="shrink-0 rounded px-3 py-1.5 text-muted transition hover:text-paper">
+                                            <a href="https://web.academyx.es/tienda/category/13"
+                           class="shrink-0 rounded px-3 py-1.5 text-muted transition hover:text-paper">
+    <main class="flex-1">
+        <section class="border-b border-ink-700 bg-ink-800">
+                <div class="mx-auto grid max-w-shell items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-16">

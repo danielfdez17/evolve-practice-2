@@ -1,0 +1,394 @@
+{
+  "live_hosts": [
+    {
+      "hostname": "web.academyx.es",
+      "ips": [
+        "88.198.125.129",
+        "91.99.71.6"
+      ],
+      "infrastructure": "HAProxy load balancer (HAProxy 1.3.1 - 1.9.0)",
+      "os": "Ubuntu Linux",
+      "ssh_version": "OpenSSH 10.2p1 Ubuntu 2ubuntu3.8"
+    }
+  ],
+  "open_ports": [
+    {
+      "port": 22,
+      "service": "SSH",
+      "version": "OpenSSH 10.2p1 Ubuntu 2ubuntu3.8"
+    },
+    {
+      "port": 80,
+      "service": "HTTP",
+      "version": "HAProxy http proxy 1.3.1 - 1.9.0"
+    },
+    {
+      "port": 443,
+      "service": "HTTPS/SSL",
+      "version": "HAProxy http proxy 1.3.1 - 1.9.0"
+    }
+  ],
+  "technology_stack": {
+    "web_server": "nginx",
+    "framework": "Laravel (with Filament admin panel)",
+    "frontend": "Vue.js or similar (Vite build system)",
+    "admin_panel": "Filament (Laravel admin panel)",
+    "interactive_components": "Livewire, Alpine.js",
+    "css_framework": "Tailwind CSS",
+    "fonts": "Google Fonts (Archivo, Public Sans)"
+  },
+  "endpoints_discovered": {
+    "public": [
+      {
+        "path": "/",
+        "method": "GET",
+        "status": 200,
+        "description": "Homepage - Vantek e-commerce store"
+      },
+      {
+        "path": "/tienda",
+        "method": "GET",
+        "status": 200,
+        "description": "Product store/catalog"
+      },
+      {
+        "path": "/tienda/{id}",
+        "method": "GET",
+        "status": 200,
+        "description": "Individual product page"
+      },
+      {
+        "path": "/tienda/category/{id}",
+        "method": "GET",
+        "status": 200,
+        "description": "Product category page"
+      },
+      {
+        "path": "/tienda?search={query}",
+        "method": "GET",
+        "status": 200,
+        "description": "Product search"
+      },
+      {
+        "path": "/tienda?sort={sort}",
+        "method": "GET",
+        "status": 200,
+        "description": "Product sorting"
+      },
+      {
+        "path": "/tienda?page={page}",
+        "method": "GET",
+        "status": 200,
+        "description": "Product pagination"
+      },
+      {
+        "path": "/login",
+        "method": "GET",
+        "status": 200,
+        "description": "User login page"
+      },
+      {
+        "path": "/register",
+        "method": "GET",
+        "status": 200,
+        "description": "User registration page"
+      },
+      {
+        "path": "/tienda/upload",
+        "method": "POST",
+        "status": 405,
+        "description": "File upload endpoint (method not allowed)"
+      }
+    ],
+    "protected": [
+      {
+        "path": "/profile",
+        "method": "GET",
+        "status": 302,
+        "redirect": "/login",
+        "description": "User profile (requires authentication)"
+      },
+      {
+        "path": "/cart",
+        "method": "GET",
+        "status": 302,
+        "redirect": "/login",
+        "description": "Shopping cart (requires authentication)"
+      },
+      {
+        "path": "/api/user",
+        "method": "GET",
+        "status": 302,
+        "redirect": "/login",
+        "description": "User API endpoint (requires authentication)"
+      }
+    ],
+    "admin": [
+      {
+        "path": "/admin/login",
+        "method": "GET",
+        "status": 200,
+        "description": "Admin login page (Filament)"
+      },
+      {
+        "path": "/admin",
+        "method": "GET",
+        "status": 302,
+        "redirect": "/admin/login",
+        "description": "Admin dashboard (requires authentication)"
+      },
+      {
+        "path": "/admin/users",
+        "method": "GET",
+        "status": 302,
+        "redirect": "/admin/login",
+        "description": "Admin users management"
+      },
+      {
+        "path": "/admin/orders",
+        "method": "GET",
+        "status": 302,
+        "redirect": "/admin/login",
+        "description": "Admin orders management"
+      }
+    ],
+    "not_found": [
+      "/api/products",
+      "/api/categories",
+      "/api/users",
+      "/api/orders",
+      "/api/cart",
+      "/api/checkout",
+      "/api/v1/*",
+      "/api/v2/*",
+      "/graphql",
+      "/swagger",
+      "/docs",
+      "/composer.json",
+      "/package.json",
+      "/routes.json",
+      "/config.json",
+      "/upload",
+      "/file/upload",
+      "/api/upload",
+      "/profile/upload",
+      "/avatar/upload",
+      "/dashboard",
+      "/admin/dashboard",
+      "/admin/api"
+    ],
+    "forbidden": [
+      {
+        "path": "/.env",
+        "status": 403,
+        "description": "Environment file (access denied)"
+      },
+      {
+        "path": "/.git",
+        "status": 403,
+        "description": "Git directory (access denied)"
+      },
+      {
+        "path": "/.gitignore",
+        "status": 403,
+        "description": "Git ignore file (access denied)"
+      },
+      {
+        "path": "/.dockerignore",
+        "status": 403,
+        "description": "Docker ignore file (access denied)"
+      }
+    ]
+  },
+  "forms_and_parameters": {
+    "login_form": {
+      "endpoint": "/login",
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "remember"
+      ],
+      "csrf_token": "Required (meta name='csrf-token')",
+      "framework": "Filament (Livewire)"
+    },
+    "admin_login_form": {
+      "endpoint": "/admin/login",
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "remember"
+      ],
+      "csrf_token": "Required",
+      "framework": "Filament (Livewire)"
+    },
+    "search_form": {
+      "endpoint": "/tienda",
+      "method": "GET",
+      "fields": [
+        "search"
+      ],
+      "description": "Product search with 'search' parameter"
+    },
+    "product_filters": {
+      "endpoint": "/tienda",
+      "method": "GET",
+      "parameters": [
+        "search",
+        "sort",
+        "page",
+        "category"
+      ],
+      "description": "Product listing with filtering and pagination"
+    }
+  },
+  "product_ids_found": [
+    397,
+    399,
+    402,
+    404,
+    407
+  ],
+  "category_ids_found": [
+    3,
+    5,
+    6,
+    7,
+    11,
+    12,
+    13
+  ],
+  "candidate_attack_surface": [
+    {
+      "endpoint": "/login",
+      "type": "Authentication",
+      "suspected_vulnerabilities": [
+        "Brute force attack (no rate limiting observed)",
+        "SQL injection in email field",
+        "XSS in error messages",
+        "Credential stuffing"
+      ],
+      "priority": "HIGH",
+      "rationale": "User authentication endpoint, potential entry point for unauthorized access"
+    },
+    {
+      "endpoint": "/register",
+      "type": "Authentication",
+      "suspected_vulnerabilities": [
+        "SQL injection in registration fields",
+        "XSS in registration form",
+        "Email enumeration",
+        "Account takeover via email verification bypass"
+      ],
+      "priority": "HIGH",
+      "rationale": "User registration endpoint, potential for account creation abuse"
+    },
+    {
+      "endpoint": "/admin/login",
+      "type": "Authentication",
+      "suspected_vulnerabilities": [
+        "Brute force attack (no rate limiting observed)",
+        "SQL injection in email field",
+        "Default credentials (admin/admin, admin/password)",
+        "Filament-specific vulnerabilities"
+      ],
+      "priority": "CRITICAL",
+      "rationale": "Admin panel authentication, high-value target for unauthorized access"
+    },
+    {
+      "endpoint": "/tienda",
+      "type": "Information Disclosure / IDOR",
+      "suspected_vulnerabilities": [
+        "IDOR in product IDs (sequential IDs: 397, 399, 402, 404, 407)",
+        "SQL injection in search parameter",
+        "XSS in search parameter",
+        "Sensitive data exposure in product listings"
+      ],
+      "priority": "HIGH",
+      "rationale": "Product listing with sequential IDs suggests IDOR vulnerability"
+    },
+    {
+      "endpoint": "/tienda/{id}",
+      "type": "IDOR / Information Disclosure",
+      "suspected_vulnerabilities": [
+        "IDOR to access products without authorization",
+        "Price manipulation",
+        "Sensitive product information exposure"
+      ],
+      "priority": "HIGH",
+      "rationale": "Individual product pages with sequential IDs, likely IDOR vulnerability"
+    },
+    {
+      "endpoint": "/tienda/upload",
+      "type": "File Upload",
+      "suspected_vulnerabilities": [
+        "Arbitrary file upload (currently returns 405, but may be exploitable)",
+        "Remote code execution via file upload",
+        "Path traversal in file upload"
+      ],
+      "priority": "MEDIUM",
+      "rationale": "File upload endpoint exists, potential for RCE if properly configured"
+    },
+    {
+      "endpoint": "/tienda?search=",
+      "type": "Injection",
+      "suspected_vulnerabilities": [
+        "SQL injection in search parameter",
+        "XSS in search parameter",
+        "NoSQL injection (if using MongoDB)"
+      ],
+      "priority": "HIGH",
+      "rationale": "Search parameter is user-controlled and may not be properly sanitized"
+    },
+    {
+      "endpoint": "/cart",
+      "type": "Access Control / IDOR",
+      "suspected_vulnerabilities": [
+        "IDOR to access other users' carts",
+        "Price manipulation in cart",
+        "Session fixation"
+      ],
+      "priority": "HIGH",
+      "rationale": "Shopping cart endpoint requires authentication, potential for IDOR"
+    },
+    {
+      "endpoint": "/.env",
+      "type": "Information Disclosure",
+      "suspected_vulnerabilities": [
+        "Exposed environment variables (currently 403, but may be bypassable)",
+        "Database credentials exposure",
+        "API keys exposure"
+      ],
+      "priority": "CRITICAL",
+      "rationale": "Environment file access is restricted but may be bypassable"
+    },
+    {
+      "endpoint": "/.git",
+      "type": "Information Disclosure",
+      "suspected_vulnerabilities": [
+        "Exposed git repository (currently 403, but may be bypassable)",
+        "Source code exposure",
+        "Sensitive data in git history"
+      ],
+      "priority": "CRITICAL",
+      "rationale": "Git directory access is restricted but may be bypassable"
+    }
+  ],
+  "security_observations": {
+    "positive": [
+      "CSRF tokens are implemented (meta name='csrf-token')",
+      "Sensitive directories (.env, .git) return 403 Forbidden",
+      "Protected endpoints redirect to login",
+      "HTTPS is enforced (HAProxy SSL)"
+    ],
+    "negative": [
+      "SSL certificate has expired (potential MITM vulnerability)",
+      "Sequential product IDs suggest IDOR vulnerability",
+      "No obvious rate limiting on login endpoints",
+      "Admin panel is accessible at /admin/login (information disclosure)",
+      "File upload endpoint exists but returns 405 (may be bypassable)",
+      "Search parameter may not be properly sanitized"
+    ]
+  }
+}

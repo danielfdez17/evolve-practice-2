@@ -1,0 +1,56 @@
+{
+  "engagement": "evolve-practice-2",
+  "generated_at": "2026-12-19T07:43:00Z",
+  "target": "web.academyx.es",
+  "findings": [
+    {
+      "id": "LOW-01",
+      "title": "Expired TLS certificate",
+      "file": "/workspace/findings/low_01_expired-tls-certificate.md",
+      "verification_status": "verified",
+      "verdict": "true-positive",
+      "cvss_31_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
+      "cvss_31_base": 4.2,
+      "severity": "Medium",
+      "report_status": "draft",
+      "notes": "Live on backend 91.99.71.6 of a 2-IP DNS round-robin; 88.198.125.129 serves a valid cert (rotation in progress). Affects ~half of connections.",
+      "evidence": [
+        "/workspace/findings/evidence/low_01_fresh_repro_2026-12-19.txt",
+        "/workspace/findings/evidence/low_01_validate_workspace_finding_result.json",
+        "/workspace/exploit/tls_cert.txt"
+      ]
+    },
+    {
+      "id": "LOW-02",
+      "title": "Missing HTTP security headers",
+      "file": "/workspace/findings/low_02_missing-security-headers.md",
+      "verification_status": "verified",
+      "verdict": "true-positive",
+      "cvss_31_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "cvss_31_base": 3.1,
+      "severity": "Low",
+      "report_status": "draft",
+      "confirmed_absent": ["Strict-Transport-Security", "Content-Security-Policy", "Referrer-Policy", "Permissions-Policy"],
+      "confirmed_present": ["X-Frame-Options: SAMEORIGIN", "X-Content-Type-Options: nosniff", "X-XSS-Protection: 1; mode=block"],
+      "evidence": [
+        "/workspace/findings/evidence/low02_fresh_default.txt",
+        "/workspace/findings/evidence/low02_fresh_per_ip.txt",
+        "/workspace/exploit/headers.txt"
+      ]
+    }
+  ],
+  "refuted_or_blocked_candidates": [
+    {"candidate": "Search parameter SQLi", "verdict": "not-proven", "reason": "Parameterized queries; manual + sqlmap negative"},
+    {"candidate": "Search parameter reflected XSS", "verdict": "not-proven", "reason": "Blade output escaping in all contexts"},
+    {"candidate": "IDOR on product/category IDs", "verdict": "not-present", "reason": "Public catalog by design; only public data exposed"},
+    {"candidate": "IDOR on /cart, /profile (authed)", "verdict": "blocked", "reason": "Registration gated by access code (codigo_acceso)"},
+    {"candidate": "Auth SQLi", "verdict": "not-proven", "reason": "Generic identical error response"},
+    {"candidate": "User/email enumeration", "verdict": "not-proven", "reason": "Identical error + timing across valid/invalid emails"},
+    {"candidate": "Missing login rate limiting", "verdict": "refuted", "reason": "429 throttle after 5 failed logins (control present)"},
+    {"candidate": "Default/weak credentials", "verdict": "not-proven", "reason": "6 common pairs failed"},
+    {"candidate": ".env / .git exposure + 403 bypass", "verdict": "not-proven", "reason": "18 bypass variants all 403/400"},
+    {"candidate": "File upload control gap", "verdict": "blocked", "reason": "Livewire temp-upload behind auth wall"},
+    {"candidate": "Version disclosure", "verdict": "not-proven", "reason": "nginx unversioned, no X-Powered-By"},
+    {"candidate": "APP_DEBUG verbose errors", "verdict": "not-proven", "reason": "Production mode, no stack traces"}
+  ]
+}

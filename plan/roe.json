@@ -1,0 +1,16 @@
+{
+  "engagement_name": "evolve-practice-2",
+  "machine_enforcement": {
+    "in_scope": [
+      "web.academyx.es",
+      "*.web.academyx.es"
+    ],
+    "out_of_scope": [],
+    "authorized_windows": [
+      {
+        "start": "2026-12-19T06:33:50Z",
+        "end": "2026-12-26T06:33:50Z"
+      }
+    ]
+  }
+}
